@@ -4,9 +4,11 @@
 
 <h1 align="center">Screen Filter</h1>
 
-![Version](https://img.shields.io/badge/version-1.0.0-blue)
+[![Release](https://img.shields.io/github/v/release/WildGian/WiiU-ScreenFilter)](https://github.com/WildGian/WiiU-ScreenFilter/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Wii%20U-009AC7)
 ![Environment](https://img.shields.io/badge/environment-Aroma-orange)
+[![Downloads](https://img.shields.io/github/downloads/WildGian/WiiU-ScreenFilter/screenfilters.wps?color=brightgreen)](https://github.com/WildGian/WiiU-ScreenFilter/releases)
+[![License](https://img.shields.io/github/license/WildGian/WiiU-ScreenFilter)](LICENSE)
 ![Developer](https://img.shields.io/badge/developer-WildGian-purple)
 
 **Give your Wii U a more vibrant look.**
@@ -31,12 +33,18 @@ Enhance your gaming experience with richer colors, deeper-looking blacks, improv
 
 ## Download
 
+[![Download Screen Filter](https://img.shields.io/badge/DOWNLOAD-SCREEN%20FILTER-009AC7?style=for-the-badge&logo=github&logoColor=white)](https://github.com/WildGian/WiiU-ScreenFilter/releases/latest/download/screenfilters.wps)
+
+Download the latest version of Screen Filter directly using the button above.
+
+For previous versions, changelogs, source code and additional files, visit the [GitHub Releases](https://github.com/WildGian/WiiU-ScreenFilter/releases) page.
+
 The compiled plugin will be available from the [GitHub Releases](https://github.com/WildGian/WiiU-ScreenFilter/releases) page.
 
 ## Installation
 
 1. Make sure your Wii U is running Aroma.
-2. Download `screenfilters.wps` from the Releases page once available.
+2. Download `screenfilters.wps` from the Releases page.
 3. Power off your Wii U.
 4. Copy the file to:
 
