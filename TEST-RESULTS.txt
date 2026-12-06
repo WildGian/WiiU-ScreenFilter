@@ -1,0 +1,56 @@
+Screen Filter v1.0.0 — verification
+Host tests: Python checks and C++ production-function mocks (not target hardware).
+
+--- tests/test_fused_color.py ---
+PASS: 90000 channels, max normalized delta 0.00000036, max 8-bit difference 0 code; all four variants checked
+
+--- tests/test_render_policy.py ---
+PASS: fence predicate (32 combinations); source checks for removed Early, retained mandatory fences, diagnostic readback and DRC fast dispatch
+
+--- tests/test_resume_gate.py ---
+PASS: cold/resume policies, 17ms + 2 swaps, duplicates, invalid context/copies/display list, gap, unproven/unfinished filters, opt-out/fault fallback, Home resume fast, cold unchanged
+
+--- tests/test_sprint.py ---
+PASS: shader selection, texture-key/epoch checks with mock descriptors, 120000 color samples; max delta 0.00000012, max 8-bit difference 1
+
+--- tests/test_v036.py ---
+PASS: final fence policy, scratch match with absent staging, gamma request safety/one-shot ordering; source checks for fallback allocation and final fence before freeing
+
+--- tests/test_v037.py ---
+PASS: interrupted startup policies, queued draw eligibility and source ordering
+
+--- tests/test_v038.py ---
+PASS: actual first-frame gate, 16 boolean combinations, invalid output/lifecycle cases, one-shot gate, partial TV resume, lean counter and swap ordering checks
+
+--- tests/test_v039.py ---
+PASS: completion reporting and pre-unbind coverage source checks; fixed queued policy and save ordering
+
+--- tests/test_v040.py ---
+PASS: actual lazy fallback construction (4 combinations), cached texture hit/miss, two-buffer rotation, epoch change, descriptor field changes, fallback/diagnostic paths, preset removal and display guards; host UBSan clean
+
+--- tests/test_v041.py ---
+PASS: retained pair/range checks, 16 fault/completion/diagnostic combinations, staging retirement after successful fence only; failed source and unused gamma experiments removed; UBSan clean.
+
+--- tests/test_v044.py ---
+PASS: first-fault latch (28 initial stage/channel combinations, later errors never overwrite), legacy context setup, removed .43 experimental paths; UBSan clean.
+
+--- tests/test_v100.py ---
+PASS: 16 master/TV/DRC/diagnostics combinations, 128 preset transition/restore cases with persisted backups, every legal value of all 10 ranges L/R +/-20/clamp/hold/X, native A/X UTF-8 bytes, first-install disabled and legacy migration, fault latch, diagnostics and allocation failure; menu layout (3 blank stubs, exact headings and names), stub failure recovery; host UBSan clean.
+
+--- tests/test_zero_resume.py ---
+PASS: actual rearm helper, reset once before new evidence, conservative hazard/fault/menu fallback, source-order checks
+PASS: build.sh syntax
+PASS: main.cpp differs ONLY in version, four preset labels and three section headings/blank stubs. All renderer, callbacks, and storage logic byte-identical.
+PASS: 25 shader source files (13 fragment programs), menu_state.h, Makefile, and build.sh byte-identical to 0.99.1.
+Layout estimate: 21 leading spaces for TV, 20 each for GAMEPAD and SETTINGS, using photo geometry and approximate proportional-font metrics. No target font measured. Blank rows use single-space stub labels; registration tested with mocks, appearance to be confirmed on Aroma.
+
+Target build exit: 6
+[1/4] Installing crane
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+
+Warning: Problem : timeout. Will retry in 1 seconds. 2 retries left.
+
+Warning: Problem : timeout. Will retry in 2 seconds. 1 retries left.
+
+Target compilation blocked before SDK setup: curl: (6) Could not resolve host: github.com. No target binary or hardware result verified. Native centering and blank rows require visual verification.
