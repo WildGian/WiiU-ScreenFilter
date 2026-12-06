@@ -1,4 +1,8 @@
-# Screen Filter
+<p align="center">
+  <img src="banner.png" alt="Screen Filter by WildGian" width="100%">
+</p>
+
+<h1 align="center">Screen Filter</h1>
 
 ![Version](https://img.shields.io/badge/version-1.0.0-blue)
 ![Platform](https://img.shields.io/badge/platform-Wii%20U-009AC7)
