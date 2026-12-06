@@ -58,6 +58,38 @@ The compiled plugin will be available from the [GitHub Releases](https://github.
 
 The plugin is disabled by default on a fresh installation.
 
+## Visual previews
+
+The following comparisons are offline simulations using the v1.0.0 shader formulas and original Mario Kart 8 screenshots. Actual display response may differ. These are not direct captures of the active filters or photographs of the physical GamePad display.
+
+### Before / After
+
+![Before and after — Electrodrome and Sunshine Airport](assets/before-after.png)
+
+### Saturation control
+
+From complete grayscale to vibrant colors, with fully adjustable saturation from 0% to 150%.
+
+![Saturation control](assets/saturation-control.png)
+
+### Enhanced GamePad presets
+
+![Four Enhanced GamePad presets — DRC source capture](assets/gamepad-presets.png)
+
+<details>
+<summary>Show additional preset comparisons — Electrodrome</summary>
+
+![Four Enhanced GamePad presets — TV source capture](assets/neon-presets.png)
+
+</details>
+
+## Configuration menu
+
+Real photographs of the v1.0.0 native Aroma configuration menu, corrected for perspective and legibility. Menu values are unchanged. The diagnostics photograph shows the filters disabled, not a performance benchmark.
+
+![TV controls, GamePad presets, settings and diagnostics](assets/configuration-menu.png)
+
+
 ## Color customization
 
 All values are expressed as percentages. A value of 100% is neutral.
