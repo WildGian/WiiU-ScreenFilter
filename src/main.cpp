@@ -59,7 +59,7 @@ WUPS_PLUGIN_NAME("Screen Filter");
 WUPS_PLUGIN_DESCRIPTION("Independent TV and GamePad color filters with persistent settings");
 WUPS_PLUGIN_VERSION("v1.0.0");
 WUPS_PLUGIN_AUTHOR("WildGian");
-WUPS_PLUGIN_LICENSE("MIT");
+WUPS_PLUGIN_LICENSE("GPL-3.0");
 WUPS_USE_STORAGE("screenfilters");
 
 // Immutable, validated performance policy; no runtime atomic loads.
