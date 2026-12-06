@@ -1,0 +1,20 @@
+# Build output
+/build/
+*.wps
+*.elf
+*.o
+*.d
+
+# Generated shaders
+/shaders/*.gsh
+/src/*_gsh.h
+
+# Python cache
+__pycache__/
+*.pyc
+
+# IDE and system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
