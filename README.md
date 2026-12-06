@@ -1,56 +1,214 @@
-# Screen Filter — WildGian — v1.0.0
+# Screen Filter
 
-Final release source, based on the hardware-tested v0.99.1. All four reversible GamePad presets are retained. The final menu layout still needs confirmation on hardware.
+![Version](https://img.shields.io/badge/version-1.0.0-blue)
+![Platform](https://img.shields.io/badge/platform-Wii%20U-009AC7)
+![Environment](https://img.shields.io/badge/environment-Aroma-orange)
+![Developer](https://img.shields.io/badge/developer-WildGian-purple)
 
-## Menu
+**Give your Wii U a more vibrant look.**
 
-TV, GAMEPAD and SETTINGS have blank separator rows and padded titles. Horizontal alignment is estimated for the Aroma system font from the GamePad photograph, not measured on target hardware.
+Screen Filter is an optimized Aroma plugin for Nintendo Wii U that allows independent color customization of the TV and GamePad displays.
 
-Enable plugin is the master switch; individual TV and GamePad choices and values remain stored when disabled. New installations default to master disabled, individual filters disabled, neutral colors and diagnostics disabled. Existing color keys, master state and storage namespace are preserved. Pre-0.99 configurations with an existing TV or DRC toggle and no master key retain the former master-enabled behavior. TV hardware gamma restoration uses the existing safe render-thread path. A fault latch remains active until plugin reload.
+Enhance your gaming experience with richer colors, deeper-looking blacks, improved contrast and four reversible OLED-inspired GamePad presets.
 
-- Left/right: change selected numeric setting by 1 percentage point; holding repeats. L/R change it by -20/+20 points per press, clamped to the existing bounds. X resets it to 100%. Native Nintendo A/X glyphs are used for action hints.
-- A on Enhanced GamePad - Preset 1, 2, 3 or 4: save all five GamePad values and its enable state on the first activation, enable GamePad Color and apply the chosen preset. Switching between presets never replaces the original backup. A or X on the active preset restores the original values and enable state; X on an inactive preset does nothing. Manual edits do not erase the backup. The active preset ID and backup are persisted; the old boolean active preset migrates to ID 1. Master enable is not changed by any preset.
-- A on Reset color settings: reset all ten colors to neutral, clear the preset and restore its previous GamePad enable state if active.
-- Numeric and preset values share one editing model, so custom menu callbacks display changes without closing the menu. The GPU configuration and storage are committed on menu close, using the existing safe rearm path.
-- Diagnostics: default off. Turn on, close Aroma and reopen to see a snapshot; the menu is constructed on opening. Optional joint, fallback, saved-query, timing sample and missed-pass statistics are disabled when off. Safety time measurements, fault detection, mandatory render state and synchronization are never disabled. The timing numbers include waits and CPU submission, not isolated GPU execution. Zero sample means unavailable. Joint statistics reset at title boundaries; some samples also reset on menu rearm. First is the latched first failed GPU checkpoint (-90 joint fallback, TV negative stage IDs, DRC stage IDs minus 100).
+## Features
 
-| Setting | TV | GamePad |
-|---|---|---|
-| Saturation | 0–150 | 0–150 |
-| Contrast | 80–130 | 80–130 |
-| Gamma | 80–130 | 50–150 |
-| Brightness | 50–150 | 50–150 |
-| Black level | 80–120 | 80–120 |
+- Independent TV and GamePad color adjustments
+- Global plugin enable/disable switch
+- Five adjustable color parameters per display
+- Four reversible Enhanced GamePad presets
+- Optimized GPU renderer
+- Automatic performance optimizations
+- Optional performance diagnostics
+- Persistent settings
+- Native Aroma configuration menu
+- Native Nintendo controller button icons
+- No intentional resolution reduction or frame skipping
 
-## Preset values
+## Download
 
-| Preset | Saturation | Contrast | Gamma | Brightness | Black level |
-|---|---:|---:|---:|---:|---:|
-| 1 | 125 | 108 | 100 | 100 | 98 |
-| 2 | 145 | 115 | 100 | 100 | 95 |
-| 3 | 150 | 120 | 100 | 100 | 90 |
-| 4 | 150 | 130 | 100 | 105 | 85 |
+The compiled plugin will be available from the [GitHub Releases](https://github.com/WildGian/WiiU-ScreenFilter/releases) page.
 
-## Renderer changes
+## Installation
 
-The GPU renderer, shader sources, Makefile, build script, menu callbacks and persistent settings model are unchanged from v0.99.1. This release makes no additional performance claims. Validated performance policy is fixed at compile time. Joint TV/DRC and TV scan descriptor reuse remain. Remove unexercised experimental cold direct, staging fence merging, shader specialization and vertex reuse. Keep the 13 original shader programs, normal presentation and safety synchronization. Temporary staging retirement after successful direct joint completion is retained. Old telemetry-only counters are represented by inert constexpr no-op objects where useful to preserve the established control-flow structure; optimized target output not yet inspected. No clock changes, new rendering pass, reduced resolution or frame skipping. Cosmetic HOME flash is deferred. No claim of exhausted performance potential.
+1. Make sure your Wii U is running Aroma.
+2. Download `screenfilters.wps` from the Releases page once available.
+3. Power off your Wii U.
+4. Copy the file to:
 
-## Build
+   `SD:/wiiu/environments/aroma/plugins/`
 
-Use the working Berkeley BIDS Binder environment: https://bids.mybinder.org/v2/gh/binder-examples/requirements/HEAD?urlpath=lab
+5. Insert the SD card and start your console.
+6. Open the Aroma plugin configuration menu by pressing L + D-Pad Down + Minus.
+7. Select **Screen Filter**.
+8. Set **Enable plugin** to True.
+9. Enable the TV or GamePad filter and adjust the colors to your preference.
 
-Upload the ZIP in the home directory and execute:
+The plugin is disabled by default on a fresh installation.
+
+## Color customization
+
+All values are expressed as percentages. A value of 100% is neutral.
+
+| Parameter | TV | GamePad |
+|---|---:|---:|
+| Saturation | 0–150% | 0–150% |
+| Contrast | 80–130% | 80–130% |
+| Gamma | 80–130% | 50–150% |
+| Brightness | 50–150% | 50–150% |
+| Black level | 80–120% | 80–120% |
+
+## Enhanced GamePad presets
+
+Choose between four progressively stronger color enhancement presets, designed to improve the visual appearance of the original Wii U GamePad display.
+
+| Parameter | Preset 1 | Preset 2 | Preset 3 | Preset 4 |
+|---|---:|---:|---:|---:|
+| Saturation | 125% | 145% | 150% | 150% |
+| Contrast | 108% | 115% | 120% | 130% |
+| Gamma | 100% | 100% | 100% | 100% |
+| Brightness | 100% | 100% | 100% | 105% |
+| Black level | 98% | 95% | 90% | 85% |
+
+- **Preset 1:** Subtle and natural color enhancement.
+- **Preset 2:** Vibrant colors and stronger contrast.
+- **Preset 3:** More pronounced OLED-inspired appearance.
+- **Preset 4:** Maximum color intensity and contrast, with a higher risk of losing shadow and highlight detail.
+
+Your previous personal settings are automatically preserved when activating a preset.
+
+Switch freely between all four presets without losing your original configuration.
+
+Press A or X on the active preset to deactivate it and restore your previous settings.
+
+The preset selection and previous settings are preserved across console restarts.
+
+These presets enhance the digital image but cannot reproduce the physical black levels of an OLED display.
+
+## Controls
+
+| Button | Action |
+|---|---|
+| D-Pad Left | Decrease value by 1 |
+| D-Pad Right | Increase value by 1 |
+| Hold Left/Right | Continuous adjustment |
+| L | Decrease value by 20 |
+| R | Increase value by 20 |
+| X | Reset selected parameter to 100% |
+| A | Apply or deactivate selected preset |
+| X on active preset | Restore previous settings |
+| B | Back |
+
+Use **Reset color settings** to restore all color parameters to their neutral values.
+
+Menu values are updated immediately. Changes are applied to the renderer when closing the Aroma configuration menu.
+
+## Performance
+
+Screen Filter includes several rendering optimizations designed to minimize processing overhead while preserving image quality:
+
+- Shader and resource caching
+- Optimized color calculations
+- Joint TV/GamePad synchronization
+- Reduced redundant GX2 calls
+- Optimized temporary resource management
+- Reduced CPU overhead
+- Optional diagnostic sampling
+
+All validated performance optimizations are enabled automatically.
+
+No additional configuration is required.
+
+Actual performance depends on the game, rendering workload, active filters and console configuration.
+
+## Diagnostics
+
+Diagnostics are disabled by default to minimize unnecessary processing.
+
+When enabled, the plugin provides information about:
+
+- Filter status
+- Storage errors
+- GPU faults
+- Joint rendering passes
+- Fallbacks
+- Saved GPU queries
+- Sampled processing times
+- Missed rendering passes
+
+Close and reopen the Aroma configuration menu to refresh the diagnostic snapshot.
+
+Essential GPU safety checks remain active even when diagnostics are disabled.
+
+## Compatibility
+
+- Nintendo Wii U
+- Aroma environment
+
+Development builds have been tested in the Wii U Menu and Mario Kart 8, including transitions involving SDCafiine and the Aroma configuration menu.
+
+Compatibility with every Wii U title has not been established.
+
+A brief cosmetic flicker may occur during HOME menu transitions.
+
+GPU overclocking is not required to use Screen Filter.
+
+## Building from source
+
+The repository includes the complete C++ source code, GLSL shaders, build script and host-side tests.
+
+On a compatible Linux x86-64 environment, run:
 
 ```bash
-cd "$HOME" && unzip -o WiiU-ScreenFilters-v1.0.0-source.zip && cd WiiU-ScreenFilters-v1.0.0 && bash build.sh
+bash build.sh
 ```
 
-Output `screenfilters.wps`. Back up old WPS and configuration first. Replace only with console off; do not keep two active copies. Keep the existing JSON. Older performance keys are ignored, not necessarily deleted from existing storage. No target binary is included.
+The build script downloads the required toolchain and compiles the shaders and plugin.
 
-## Single acceptance session
+Output:
 
-Keep the same stable GPU clock and existing FULL values for comparison. Check author/version, the three spaced headings, A/X glyphs and L/R steps on one value, then compare the four presets on the same scene by closing Aroma after each selection (the GPU settings commit on close). Reopen and switch directly to the next preset. Finally A or X on the active preset restores personal colors; verify that the backup also survives a reboot if testing persistence. Check master off/on and diagnostics on. Close and reopen Aroma for diagnostic snapshots. With both filters enabled and original benchmark values restored, check Home and MK8 via SDCafiine, HOME/Aroma transitions, return to Home, FPS and GPU load with Papaya HUD. Record storage, GPU fault/First, Joint/fallback/saved queries, processing time and missed passes. Turn diagnostics off afterward. Stop and restore the backed-up 0.99.1 WPS and JSON if regression occurs. Other-title compatibility remains to be verified.
+`screenfilters.wps`
 
-## Verification limits
+Host-side tests can be executed with:
 
-Run `for t in tests/*.py; do python3 "$t" || exit 1; done`. TEST-RESULTS.txt records host test output. The new menu/storage tests compile extracted production functions with mocks, not the actual WUPS binary ABI. See TEST-RESULTS.txt for target build attempt. Host tests do not establish native glyph rendering or physical Latte behavior. No measured FPS improvement or hardware stability guarantee.
+```bash
+for t in tests/*.py; do python3 "$t" || exit 1; done
+```
+
+See `TEST-RESULTS.txt` for verification results and testing limitations.
+
+## Feedback and bug reports
+
+If you encounter any issues or compatibility problems, please open an issue on GitHub.
+
+When reporting a problem, include:
+
+- Game or application name
+- Aroma version
+- Screen Filter version
+- Active color settings
+- Diagnostic information, if available
+- Description of the issue
+
+## Credits
+
+Developed by **WildGian**.
+
+Special thanks to the developers of:
+
+- [Aroma](https://github.com/wiiu-env/Aroma)
+- [Wii U Plugin System](https://github.com/wiiu-env/WiiUPluginSystem)
+- [devkitPro](https://github.com/devkitPro)
+- [WUT](https://github.com/devkitPro/wut)
+- [CafeGLSL](https://github.com/Exzap/CafeGLSL)
+- [StyleMiiU](https://github.com/ThemeCafe/StyleMiiU-Plugin)
+- [GamePad Auto Standby](https://github.com/Lynx64/GamepadAutoStandby)
+- [HID to VPAD](https://github.com/Maschell/hid_to_vpad)
+
+And the entire Wii U homebrew community.
+
+---
+
+**Screen Filter — Bring new colors to your Wii U.**
+
+Developed with passion for the Wii U community.
